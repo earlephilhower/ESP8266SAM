@@ -47,7 +47,7 @@ extern int bufferpos;
 //extern char *buffer;
 
 #ifndef ESP8266
-static void yield() { /* NOOP */ }
+static void yield(void) { /* NOOP */ }
 #endif
 
 //timetable for more accurate c64 simulation
@@ -359,7 +359,7 @@ pos48315:
 
 
 //void Code47574()
-void Render()
+void Render(void)
 {
 	unsigned char phase1 = 0;  //mem43
 	unsigned char phase2 = 0;

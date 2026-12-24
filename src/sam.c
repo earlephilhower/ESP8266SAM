@@ -59,19 +59,19 @@ void SetMouth(unsigned char _mouth) {mouth = _mouth;};
 void SetThroat(unsigned char _throat) {throat = _throat;};
 void EnableSingmode(int x) {singmode = x;};
 //char* GetBuffer(){return buffer;};
-int GetBufferLength(){return bufferpos;};
+int GetBufferLength(void){return bufferpos;};
 
-void Init();
-int Parser1();
-void Parser2();
-int SAMMain();
-void CopyStress();
-void SetPhonemeLength();
-void AdjustLengths();
-void Code41240();
+void Init(void);
+int Parser1(void);
+void Parser2(void);
+int SAMMain(void (*cb)(void *, unsigned char), void *cbdata);
+void CopyStress(void);
+void SetPhonemeLength(void);
+void AdjustLengths(void);
+void Code41240(void);
 void Insert(unsigned char position, unsigned char mem60, unsigned char mem59, unsigned char mem58);
-void InsertBreath();
-void PrepareOutput();
+void InsertBreath(void);
+void PrepareOutput(void);
 void SetMouthThroat(unsigned char mouth, unsigned char throat);
 
 // 168=pitches
@@ -83,7 +83,7 @@ void SetMouthThroat(unsigned char mouth, unsigned char throat);
 // 174=amplitude3
 
 
-void Init()
+void Init(void)
 {
 	int i;
 	SetMouthThroat( mouth, throat);
@@ -176,7 +176,7 @@ int SAMMain( void (*cb)(void *, unsigned char), void *cbd )
 	return 1;
 }
 
-int SAMPrepare()
+int SAMPrepare(void)
 {
   Init();
   phonemeindex[255] = 32; //to prevent buffer overflow
@@ -205,7 +205,7 @@ int SAMPrepare()
 
 
 //void Code48547()
-void PrepareOutput()
+void PrepareOutput(void)
 {
 	A = 0;
 	X = 0;
@@ -250,7 +250,7 @@ void PrepareOutput()
 }
 
 //void Code48431()
-void InsertBreath()
+void InsertBreath(void)
 {
 	unsigned char mem54;
 	unsigned char mem55;
@@ -314,7 +314,7 @@ void InsertBreath()
 
 
 //void Code41883()
-void CopyStress()
+void CopyStress(void)
 {
     // loop thought all the phonemes to be output
 	unsigned char pos=0; //mem66
@@ -424,7 +424,7 @@ void Insert(unsigned char position/*var57*/, unsigned char mem60, unsigned char 
 // The character <0x9B> marks the end of text in input[]. When it is reached,
 // the index 255 is placed at the end of the phonemeIndexTable[], and the
 // function returns with a 1 indicating success.
-int Parser1()
+int Parser1(void)
 {
 	int i;
 	unsigned char sign1;
@@ -554,7 +554,7 @@ pos41134:
 
 //change phonemelength depedendent on stress
 //void Code41203()
-void SetPhonemeLength()
+void SetPhonemeLength(void)
 {
 	unsigned char A;
 	int position = 0;
@@ -574,7 +574,7 @@ void SetPhonemeLength()
 }
 
 
-void Code41240()
+void Code41240(void)
 {
 	unsigned char pos=0;
 
@@ -641,7 +641,7 @@ void Code41240()
 
 
 //void Code41397()
-void Parser2()
+void Parser2(void)
 {
 	if (DEBUG_ESP8266SAM_LIB) printf("Parser2\n");
 	unsigned char pos = 0; //mem66;
@@ -1090,7 +1090,7 @@ pos41812:
 
 
 //void Code48619()
-void AdjustLengths()
+void AdjustLengths(void)
 {
 
     // LENGTHEN VOWELS PRECEDING PUNCTUATION
