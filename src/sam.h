@@ -14,9 +14,9 @@ void EnableSingmode(int x);
 
 int SAMMain( void (*cb)(void *, unsigned char), void *cbdata );
 
-int GetBufferLength();
+int GetBufferLength(void);
 
-int SAMPrepare();
+int SAMPrepare(void);
 
 
 
